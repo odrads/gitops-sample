@@ -5,4 +5,4 @@ metadata:
   namespace: demo
 data:
   index.html: |
-    <h1>Hello from GitOps v1</h1>
+    <h1>Hello from GitOps v2</h1>
