@@ -1,0 +1,10 @@
+# NodePort only so the local kind cluster can expose each env on its own host port
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-app
+spec:
+  type: NodePort
+  ports:
+    - port: 80
+      nodePort: 30081

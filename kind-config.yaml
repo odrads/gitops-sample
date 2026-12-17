@@ -4,7 +4,7 @@ name: gitops
 nodes:
   - role: control-plane
     extraPortMappings:
-      - containerPort: 30080   # demo-app NodePort
-        hostPort: 8080
-      - containerPort: 30443   # argocd UI NodePort
-        hostPort: 8443
+      - {containerPort: 30080, hostPort: 8080}   # demo-app dev
+      - {containerPort: 30081, hostPort: 8081}   # demo-app staging
+      - {containerPort: 30082, hostPort: 8082}   # demo-app prod
+      - {containerPort: 30443, hostPort: 8443}   # argocd UI

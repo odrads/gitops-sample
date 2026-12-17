@@ -1,0 +1,18 @@
+name: point-staging-at-latest-release
+on:
+  push:
+    branches: ['release-*']
+permissions:
+  contents: write
+concurrency: staging-pointer
+jobs:
+  point:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Move 'staging' to the highest release-* branch
+        run: |
+          latest=$(git ls-remote --heads origin 'release-*' | sed 's#.*refs/heads/##' | sort -V | tail -1)
+          echo "latest release branch: $latest"
+          git push --force origin "refs/remotes/origin/${latest}:refs/heads/staging"
